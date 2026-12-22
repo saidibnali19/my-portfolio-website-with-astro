@@ -14,5 +14,17 @@ collections:
       fields:
           - { label: "Title", name: "title", widget: "string" }
           - { label: "Description", name: "description", widget: "text" }
-          - { label: "Project URL", name: "url", widget: "string" }
+          - {
+                label: "Project URL",
+                name: "url",
+                widget: "string",
+                pattern: ["^https?://.+", "Must be a web address starting with http:// or https://"],
+            }
           - { label: "Image", name: "image", widget: "image" }
+          - {
+                label: "Image description (alt text)",
+                name: "imageAlt",
+                widget: "string",
+                required: false,
+                hint: "One sentence describing the screenshot for people using screen readers.",
+            }

@@ -166,13 +166,15 @@ div:has(>.logo__image){
     .header-menu {
         position: fixed;
         background-color: hsl(var(--clr-primary));
-        inset: -1rem 0 -1rem 30%;
+        /* Start below the header bar so the logo and toggle stay visible while the drawer is open.
+           (.primary-header is transformed, so % values here are relative to the header.) */
+        inset: 100% 0 auto 30%;
         z-index: 1;
         flex-direction: column;
-        padding: 108px 0 0 1rem;
+        padding: 1rem 0 0 1rem;
         transform: translate(100%);
         transition: transform 0.35s ease-out;
-        min-height: 100svh;
+        height: calc(100svh - 100%);
     }
 
     .header-menu[data-visible="true"] {
@@ -231,23 +233,35 @@ div:has(>.logo__image){
 <script>
     const menuToggler = document.querySelector("[data-menu-toggler]");
     const menu = document.querySelector("[data-header-menu]");
-    
-    menuToggler.addEventListener("click", () => {
-        const visibility = menu.getAttribute("data-visible");
-        if (visibility === "false") {
-            menu.setAttribute("data-visible", true);
-            menuToggler.setAttribute("aria-expanded", true);
-        } else {
-            menu.setAttribute("data-visible", false);
-            menuToggler.setAttribute("aria-expanded", false);
-        }
-    });
-    
-    // To close the menu by clicking outside of it
-    document.addEventListener("click", e => {
-        if (!menu.contains(e.target) && !menuToggler.contains(e.target)) {
-            menu.setAttribute("data-visible", false);
-            menuToggler.setAttribute("aria-expanded", false);
-        } else return
-    })
+
+    if (menuToggler && menu) {
+        const setMenuOpen = (open) => {
+            menu.setAttribute("data-visible", String(open));
+            menuToggler.setAttribute("aria-expanded", String(open));
+        };
+
+        menuToggler.addEventListener("click", () => {
+            setMenuOpen(menu.getAttribute("data-visible") === "false");
+        });
+
+        // Close the menu by clicking outside of it
+        document.addEventListener("click", (e) => {
+            if (!menu.contains(e.target) && !menuToggler.contains(e.target)) {
+                setMenuOpen(false);
+            }
+        });
+
+        // Close the menu with Escape and return focus to the toggle
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && menu.getAttribute("data-visible") === "true") {
+                setMenuOpen(false);
+                menuToggler.focus();
+            }
+        });
+
+        // Close the menu after choosing a link
+        menu.addEventListener("click", (e) => {
+            if (e.target.closest("a")) setMenuOpen(false);
+        });
+    }
 </script>

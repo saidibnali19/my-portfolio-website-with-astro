@@ -1,30 +1,56 @@
 ---
-import '@fontsource/space-mono';
-import '@fontsource/roboto';
+// Load the real bold/italic cuts so the browser doesn't fake them
+import '@fontsource/space-mono/latin-400.css';
+import '@fontsource/space-mono/latin-700.css';
+import '@fontsource/roboto/latin-400.css';
+import '@fontsource/roboto/latin-400-italic.css';
 
 interface Props {
 	title: string;
+	description?: string;
 }
 
-const { title } = Astro.props;
+const {
+	title,
+	description = 'Portfolio website for Said Ali, a front-end developer in Nairobi building engaging and functional web interfaces.',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og-image.jpg', Astro.site);
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content="Portfolio website for Said Ali, front end developer" />
-        <meta name="keywords" content="Said Ali, Said Bidhachi Ali, portfolio website, Front end developer in Nairobi" />
-        <meta name="author" content="Said Bidhachi Ali" />
+		<meta name="description" content={description} />
+		<meta name="keywords" content="Said Ali, Said Bidhachi Ali, portfolio website, Front end developer in Nairobi" />
+		<meta name="author" content="Said Bidhachi Ali" />
 		<meta name="viewport" content="width=device-width" />
+		<meta name="theme-color" content="#f2f2f2" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="canonical" href={canonicalURL} />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
-        <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+
+		<!-- Open Graph / social previews -->
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Said Ali" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Hey, I'm Said! Front-end developer portfolio" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
 	</head>
 	<body class="bg-primary text-secondary fs-400 ff-body">
 		<slot />
-        	</body>
+	</body>
 </html>
 <style is:global>
 	/* Box sizing rules */
@@ -326,34 +352,45 @@ p {
     transform: translateY(0)!important;
 }
 
-.change-about{
-    outline: 3px solid lime!important;
-}
-
-.change-about::after{
-    content: "";
-
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
 }
 </style>
 <script>
+    // Netlify Identity invite / recovery / confirmation links land on the site root with a
+    // token in the URL hash. The Identity widget only runs on /admin, so forward those links there.
+    if (/(?:invite|recovery|confirmation|email_change)_token=/.test(window.location.hash)) {
+        window.location.replace("/admin/" + window.location.hash);
+    }
+
     // For changing navigation styles based on scroll
-const changingNav = document.querySelector("[data-primary-nav]");
-const hero = document.querySelector("[data-hero]")
+    const changingNav = document.querySelector("[data-primary-nav]");
+    const hero = document.querySelector("[data-hero]");
 
-const fadeInNavOptions = {
-    rootMargin: "-106px 0px 0px 0px",
-    threshold: 0,
-};
+    if (changingNav && hero) {
+        const fadeInNavOptions = {
+            rootMargin: "-106px 0px 0px 0px",
+            threshold: 0,
+        };
 
-const fadeInObserver = new IntersectionObserver((entries, fadeInObserver) => {
-    entries.forEach((entry) => {
-        if (!entry.isIntersecting) {
-            changingNav.classList.add("change")
-        } else {
-            changingNav.classList.remove("change")
-        }
-    });
-}, fadeInNavOptions);
+        const fadeInObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) {
+                    changingNav.classList.add("change");
+                } else {
+                    changingNav.classList.remove("change");
+                }
+            });
+        }, fadeInNavOptions);
 
-fadeInObserver.observe(hero);
+        fadeInObserver.observe(hero);
+    }
 </script>
