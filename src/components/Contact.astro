@@ -1,5 +1,17 @@
+---
+import { site } from "../data/site";
+import ResumeLinks from "./ResumeLinks.astro";
+---
 <section class="contact | wrapper flow" id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title" class="section-title | fs-700 ff-heading fw-bold text-center">Contact me</h2>
+    <h2 id="contact-title" class="section-title | fs-700 ff-heading fw-bold text-center">Hiring? Let's talk</h2>
+    <div class="contact__layout | grid">
+    <div class="contact__details | flow">
+        <p class="fs-500">I'm open to full-stack web developer and data analyst roles.</p>
+        <p>Email me at <a class="contact__email | text-accent fw-bold" href={`mailto:${site.email}`}>{site.email}</a>, or send a message with the form.</p>
+        <ul class="contact__resumes | flex" role="list">
+            <ResumeLinks linkClass="text-accent fw-bold" />
+        </ul>
+    </div>
     <form
         class="form | bg-primary flow"
         data-contact-form
@@ -50,11 +62,40 @@
         </div>
         <p class="form__status" role="status" aria-live="polite" data-form-status></p>
     </form>
+    </div>
 </section>
 
 <style>
 .contact{
     padding-block: calc(var(--space-2xl-3xl) * 2);
+}
+
+.contact__layout {
+    gap: calc(var(--space-m) * 2);
+}
+
+@media (width > 45em) {
+    .contact__layout {
+        grid-template-columns: 1fr 2fr;
+        align-items: start;
+    }
+
+    .contact__details {
+        position: sticky;
+        top: 7.0625rem;
+    }
+}
+
+.contact__email,
+.contact__resumes :global(a) {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    overflow-wrap: anywhere;
+}
+
+.contact__resumes {
+    flex-direction: column;
+    gap: var(--space-xs);
 }
 
 .form__name,.form__email,.form__message{
