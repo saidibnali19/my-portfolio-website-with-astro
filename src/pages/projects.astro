@@ -1,0 +1,45 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Project from "../components/Project.astro";
+import Footer from "../components/Footer.astro";
+import { getVisibleProjects } from "../lib/projects";
+
+// Every project that isn't archived, in display order
+const projects = await getVisibleProjects();
+---
+<Layout
+	title="Projects | Said Ali"
+	description="Projects by Said Ali, a full-stack web developer and data analyst in Nairobi: what each one does, what it's built with, and links to the live site and code."
+>
+	<Header solid />
+	<main id="main" class="projects-page | bg-light">
+		<div class="wrapper flow">
+			<h1 class="section-title | fs-800 ff-heading fw-bold text-center">Projects</h1>
+			<p class="projects-page__intro | fs-500 text-center">Things I've designed and built, each with a link to the live site and the code.</p>
+			<div class="grid">
+				{projects.map((project) => <Project project={project} headingLevel={2} />)}
+			</div>
+		</div>
+	</main>
+	<Footer />
+</Layout>
+<style>
+.projects-page {
+	/* Clears the fixed header */
+	padding-block: calc(var(--space-2xl-3xl) * 1.5) calc(var(--space-2xl-3xl) * 2);
+}
+
+.projects-page > div {
+	--flow-space: calc(var(--space-m) * 2);
+}
+
+.projects-page__intro {
+	max-width: 45ch;
+	margin-inline: auto;
+}
+
+.projects-page .grid {
+	row-gap: calc(var(--space-m) * 2);
+}
+</style>

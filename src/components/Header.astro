@@ -1,8 +1,15 @@
 ---
 import Icon from "../assets/icon.webp"
+
+interface Props {
+    // Pages without the full-screen hero keep the header visible from the start
+    solid?: boolean;
+}
+
+const { solid = false } = Astro.props;
 ---
 <header class="wrapper">
-    <div class="primary-header | bg-primary ff-heading" data-primary-nav>
+    <div class="primary-header | bg-primary ff-heading" data-primary-nav data-solid={solid ? "" : undefined}>
         <div class="flex wrapper">
             <a
                 class="skip-nav-link | bg-accent text-primary fs-400 no-underline"
@@ -51,6 +58,10 @@ import Icon from "../assets/icon.webp"
     z-index: 2;
     box-shadow: 0 0px 64px -10px hsl(0 0% 0% / 0.35);
     transition: .3s transform .3s ease;
+}
+
+.primary-header[data-solid] {
+    transform: translateY(0);
 }
 
 .primary-header > div {
