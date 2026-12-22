@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+
 const { title, description, url, image, imageAlt } = Astro.props;
 ---
 
@@ -18,13 +20,13 @@ const { title, description, url, image, imageAlt } = Astro.props;
             </svg>
         </a>
     </div>
-    <img
+    <Image
         class="project__image"
         src={image}
         loading="lazy"
-        alt={imageAlt || `Screenshot of the ${title} website`}
-        width="1505"
-        height="1026"
+        alt={imageAlt}
+        widths={[480, 800, 1200]}
+        sizes="(width > 35em) 40rem, 100vw"
     />
 </article>
 
