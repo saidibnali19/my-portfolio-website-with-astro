@@ -2,29 +2,119 @@ backend:
     name: git-gateway
     branch: main
 
+# Default for other media. Project screenshots use their own folder (see the collection below).
 media_folder: "public/uploads"
 public_folder: "/uploads"
 
 collections:
     - name: "projects"
       label: "Projects"
+      label_singular: "Project"
       folder: "src/content/projects"
+      extension: "md"
+      format: "frontmatter"
       create: true
-      slug: "{{slug}}"
+      # The file name comes from the Slug field, so the URL and the file always agree
+      slug: "{{fields.slug}}"
+      summary: "{{title}} ({{status}})"
+      sortable_fields: ["order", "title", "status"]
+      # Screenshots are stored in src/assets/projects so Astro can resize and convert them.
+      # Both paths are relative to the Markdown file, which is how the image is written into it.
+      media_folder: "../../assets/projects"
+      public_folder: "../../assets/projects"
       fields:
           - { label: "Title", name: "title", widget: "string" }
-          - { label: "Description", name: "description", widget: "text" }
           - {
-                label: "Project URL",
-                name: "url",
+                label: "Slug",
+                name: "slug",
                 widget: "string",
+                pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Use lowercase letters, numbers and single hyphens only, e.g. my-project"],
+                hint: "Used in the address: /projects/<slug>. Change it only if you also want the address to change.",
+            }
+          - {
+                label: "Summary",
+                name: "summary",
+                widget: "text",
+                hint: "One or two sentences. Shown on the project card and in share previews.",
+            }
+          - {
+                label: "Description",
+                name: "description",
+                widget: "text",
+                hint: "The fuller description, shown at the top of the project's own page.",
+            }
+          - { label: "My role", name: "role", widget: "string", required: false, hint: "For example: Sole designer and developer." }
+          - {
+                label: "Tech stack",
+                name: "stack",
+                widget: "list",
+                required: false,
+                default: [],
+                hint: "One tag per item, e.g. Next.js 16, TypeScript.",
+            }
+          - {
+                label: "Live site link",
+                name: "liveUrl",
+                widget: "string",
+                required: false,
                 pattern: ["^https?://.+", "Must be a web address starting with http:// or https://"],
             }
-          - { label: "Image", name: "image", widget: "image" }
+          - {
+                label: "Code link",
+                name: "codeUrl",
+                widget: "string",
+                required: false,
+                pattern: ["^https?://.+", "Must be a web address starting with http:// or https://"],
+            }
+          - { label: "Image", name: "image", widget: "image", choose_url: false }
           - {
                 label: "Image description (alt text)",
                 name: "imageAlt",
                 widget: "string",
-                required: false,
                 hint: "One sentence describing the screenshot for people using screen readers.",
+            }
+          - {
+                label: "Featured on the home page",
+                name: "featured",
+                widget: "boolean",
+                default: false,
+            }
+          - {
+                label: "Order",
+                name: "order",
+                widget: "number",
+                value_type: "int",
+                min: 1,
+                default: 100,
+                hint: "Lower numbers come first.",
+            }
+          - {
+                label: "Status",
+                name: "status",
+                widget: "select",
+                options:
+                    [
+                        { label: "Live", value: "live" },
+                        { label: "In progress", value: "in-progress" },
+                        { label: "Archived (hidden from the site)", value: "archived" },
+                    ],
+                default: "live",
+            }
+          - {
+                label: "Kind",
+                name: "kind",
+                widget: "select",
+                options:
+                    [
+                        { label: "Web", value: "web" },
+                        { label: "Data", value: "data" },
+                    ],
+                default: "web",
+            }
+          - {
+                label: "Case study",
+                name: "body",
+                widget: "markdown",
+                required: false,
+                hint: "Optional. If you write one, the project gets its own page. Use ## headings for sections.",
             }
