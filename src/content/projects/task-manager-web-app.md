@@ -6,8 +6,8 @@ description: "A clean and responsive task management tool built with Next.js, Re
 liveUrl: https://taskmanagerlite.vercel.app/
 image: ../../assets/projects/task-manager-web-app.webp
 imageAlt: "Screenshot of the Task Manager app: a \"My Tasks\" panel with an empty state reading \"No tasks yet\" and a Create First Task button"
-featured: true
+featured: false
 order: 3
-status: live
+status: archived
 kind: web
 ---
