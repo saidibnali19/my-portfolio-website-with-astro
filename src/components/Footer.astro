@@ -1,11 +1,26 @@
+---
+import SocialLinks from "./SocialLinks.astro";
+---
 <footer class="footer | wrapper flow">
 <hr>
     <h3 class="ff-heading fs-500 fw-bold">Said Ali</h3>
     <p>Driven by <span class="ff-heading text-accent fw-bold">passion</span>, I build <span class="ff-heading text-accent fw-bold">engaging</span> and <span class="ff-heading text-accent fw-bold">functional</span> web interfaces.</p>
+    <ul class="footer__links | flex" role="list">
+        <SocialLinks linkClass="text-accent fw-bold" />
+    </ul>
 </footer>
 
 <style>
 .footer{
     padding-bottom: calc(var(--space-m) * 2);
+}
+
+.footer__links {
+    flex-wrap: wrap;
+}
+
+.footer__links :global(a) {
+    text-decoration: underline;
+    text-underline-offset: .2em;
 }
 </style>

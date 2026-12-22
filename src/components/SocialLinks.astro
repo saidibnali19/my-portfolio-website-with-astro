@@ -1,0 +1,28 @@
+---
+import { site } from "../data/site";
+
+interface Props {
+	// "short" gives "GitHub" for the navigation bar; "full" gives "Said Ali on GitHub" for the hero and footer
+	text?: "short" | "full";
+	linkClass?: string;
+}
+
+const { text = "full", linkClass = "" } = Astro.props;
+
+const links = [
+	{ short: "GitHub", full: `${site.name} on GitHub`, href: site.github.url },
+	site.linkedinUrl && { short: "LinkedIn", full: `${site.name} on LinkedIn`, href: site.linkedinUrl },
+].filter(Boolean) as { short: string; full: string; href: string }[];
+---
+{links.map((link) => (
+	<li>
+		<a class={linkClass} href={link.href} target="_blank" rel="noopener noreferrer">
+			{text === "short" ? (
+				<>{link.short}<span class="visually-hidden"> profile of {site.name} (opens in a new tab)</span></>
+			) : (
+				<>{link.full}<span class="visually-hidden"> (opens in a new tab)</span></>
+			)}
+		</a>
+	</li>
+))}
+{!site.linkedinUrl && <Fragment set:html="<!-- LinkedIn link not shown: set linkedinUrl in src/data/site.ts -->" />}

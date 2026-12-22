@@ -1,3 +1,6 @@
+---
+import SocialLinks from "./SocialLinks.astro";
+---
 <!-- Hero section -->
 <section class="hero" data-hero>
     <div class="wrapper grid">
@@ -13,6 +16,9 @@
                 href="#contact"
                 >Let’s build something together</a
             >
+            <ul class="hero__links | flex" role="list">
+                <SocialLinks linkClass="text-accent fw-bold" />
+            </ul>
         </div>
     </div>
 </section>
@@ -35,5 +41,15 @@
 
 .hero__cta {
     display: inline-block;
+}
+
+.hero__links {
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.hero__links :global(a) {
+    text-decoration: underline;
+    text-underline-offset: .2em;
 }
 </style>
