@@ -1,0 +1,32 @@
+---
+import { STATUS_LABELS, type Project } from "../lib/projects";
+
+interface Props {
+    status: Project["data"]["status"];
+}
+
+const { status } = Astro.props;
+---
+<span class="status" data-status={status}>{STATUS_LABELS[status]}</span>
+
+<style>
+.status {
+    padding: .15em .65em;
+    border-radius: 100vmax;
+    font-size: var(--fs-300);
+    font-family: var(--ff-heading);
+    font-weight: bold;
+    background-color: hsl(140 45% 88%);
+    color: hsl(140 70% 18%);
+}
+
+.status[data-status="in-progress"] {
+    background-color: hsl(40 90% 86%);
+    color: hsl(30 90% 20%);
+}
+
+.status[data-status="archived"] {
+    background-color: hsl(0 0% 82%);
+    color: hsl(0 0% 20%);
+}
+</style>

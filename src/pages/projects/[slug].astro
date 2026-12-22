@@ -1,0 +1,116 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import StatusBadge from "../../components/StatusBadge.astro";
+import StackTags from "../../components/StackTags.astro";
+import ProjectLinks from "../../components/ProjectLinks.astro";
+import { getVisibleProjects, hasCaseStudy } from "../../lib/projects";
+
+// One page per project that has a write-up in the body of its Markdown file
+export async function getStaticPaths() {
+	const projects = (await getVisibleProjects()).filter(hasCaseStudy);
+	return projects.map((project) => ({ params: { slug: project.data.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { title, summary, description, role, stack, liveUrl, codeUrl, image, imageAlt, status } = project.data;
+const { Content } = await render(project);
+---
+<Layout title={`${title} case study | Said Ali`} description={summary}>
+	<Header solid />
+	<main id="main" class="case-study | bg-light">
+		<article class="wrapper flow">
+			<p><a class="case-study__back | text-accent fw-bold" href="/projects/">&larr; All projects</a></p>
+
+			<header class="flow">
+				<div class="case-study__title | flex">
+					<h1 class="fs-800 ff-heading fw-bold">{title}</h1>
+					<StatusBadge status={status} />
+				</div>
+				<p class="fs-500">{description}</p>
+				{role && <p><strong class="fw-bold">My role:</strong> {role}</p>}
+				<StackTags stack={stack} />
+				<ProjectLinks title={title} liveUrl={liveUrl} codeUrl={codeUrl} />
+			</header>
+
+			<Image
+				class="case-study__image"
+				src={image}
+				alt={imageAlt}
+				widths={[480, 800, 1200]}
+				sizes="(width > 60em) 56rem, 100vw"
+				loading="eager"
+			/>
+
+			<div class="prose flow">
+				<Content />
+			</div>
+		</article>
+	</main>
+	<Footer />
+</Layout>
+<style>
+.case-study {
+	/* Clears the fixed header */
+	padding-block: calc(var(--space-2xl-3xl) * 1.5) calc(var(--space-2xl-3xl) * 2);
+}
+
+.case-study > article {
+	--flow-space: calc(var(--space-m) * 1.5);
+}
+
+.case-study__back {
+	text-decoration: underline;
+	text-underline-offset: .2em;
+}
+
+.case-study__title {
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+.case-study__image {
+	width: 100%;
+	height: auto;
+	border-radius: .5rem;
+	box-shadow: var(--box-shadow);
+}
+
+/* The Markdown body is rendered by Astro, so its elements carry no scoped class */
+.prose {
+	max-width: 70ch;
+}
+
+.prose :global(h2) {
+	font-family: var(--ff-heading);
+	font-weight: bold;
+	font-size: var(--fs-700);
+	line-height: 1.1;
+	margin-block-start: calc(var(--space-m) * 3);
+}
+
+.prose :global(ul) {
+	padding-inline-start: 1.25em;
+}
+
+.prose :global(li) {
+	margin-block-start: var(--space-xs);
+	line-height: 1.6;
+}
+
+.prose :global(li > strong) {
+	font-weight: bold;
+}
+
+.prose :global(strong) {
+	font-weight: bold;
+}
+
+.prose :global(a) {
+	color: hsl(var(--clr-accent));
+	text-decoration: underline;
+}
+</style>

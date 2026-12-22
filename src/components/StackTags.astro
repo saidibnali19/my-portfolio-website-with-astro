@@ -1,0 +1,25 @@
+---
+interface Props {
+    stack: string[];
+}
+
+const { stack } = Astro.props;
+---
+{stack.length > 0 && (
+    <ul class="stack | flex" role="list" aria-label="Built with">
+        {stack.map((tag) => <li class="stack__tag | bg-light ff-heading">{tag}</li>)}
+    </ul>
+)}
+
+<style>
+.stack {
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+}
+
+.stack__tag {
+    padding: .25em .6em;
+    border-radius: 5px;
+    font-size: var(--fs-300);
+}
+</style>
