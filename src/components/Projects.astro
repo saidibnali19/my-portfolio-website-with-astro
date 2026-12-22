@@ -1,7 +1,8 @@
 ---
-import { getVisibleProjects } from "../lib/projects";
+import { getFeaturedProjects } from "../lib/projects";
 
-const projects = await getVisibleProjects();
+// Only projects marked "featured", already sorted by their order field
+const projects = await getFeaturedProjects();
 
 import Project from '../components/Project.astro';
 ---
@@ -13,6 +14,9 @@ import Project from '../components/Project.astro';
             <Project title={project.data.title} description={project.data.summary} url={project.data.liveUrl} image={project.data.image} imageAlt={project.data.imageAlt} />
             ))}
         </div>
+        <p class="projects__all | text-center">
+            <a class="projects__all-link | bg-accent text-primary fs-500 ff-heading fw-bold btn-primary" href="/projects">See all projects</a>
+        </p>
     </div>
 </section>
 <style>
@@ -28,4 +32,8 @@ import Project from '../components/Project.astro';
     row-gap: calc(var(--space-m) * 2);
 }
 
+
+.projects__all-link {
+    display: inline-block;
+}
 </style>
