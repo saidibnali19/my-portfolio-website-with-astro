@@ -1,5 +1,6 @@
 ---
 import SocialLinks from "./SocialLinks.astro";
+import ResumeLinks from "./ResumeLinks.astro";
 ---
 <!-- Hero section -->
 <section class="hero" data-hero>
@@ -17,6 +18,7 @@ import SocialLinks from "./SocialLinks.astro";
                 >Let’s build something together</a
             >
             <ul class="hero__links | flex" role="list">
+                <ResumeLinks linkClass="text-accent fw-bold" />
                 <SocialLinks linkClass="text-accent fw-bold" />
             </ul>
         </div>

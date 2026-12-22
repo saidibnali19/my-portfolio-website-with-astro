@@ -15,4 +15,11 @@ export const site = {
 	// Until it is filled in, no LinkedIn link is shown anywhere on the site, so nothing is broken.
 	// ============================================================================
 	linkedinUrl: "",
+
+	// Resume PDFs live in /public. A link only appears once its file exists there, so a missing
+	// PDF never leaves a dead link. To switch one on, add the file with exactly this name.
+	resumes: [
+		{ label: "Web developer resume", file: "resume-web-developer.pdf" },
+		{ label: "Data analyst resume", file: "resume-data-analyst.pdf" },
+	],
 };
