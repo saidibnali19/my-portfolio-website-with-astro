@@ -16,15 +16,16 @@ Personal portfolio built with [Astro](https://astro.build) and deployed on Netli
 ```text
 public/
   admin/            Decap CMS (index.html + config.yml)
-  uploads/          project screenshots managed by the CMS
+  uploads/          default CMS media folder (project screenshots go to src/assets/projects)
   _headers          Netlify security + cache headers
 src/
-  assets/           images processed by Astro (hero background, logo)
-  components/       Header, Hero, About, Projects, Project, Contact, Footer
+  assets/           images processed by Astro (hero background, logo, project screenshots)
+  components/       Header, Hero, About, Projects, Project, Contact, Footer, CvLink, SocialLinks, ...
   content/projects/ one Markdown file per project
   content.config.ts schema for the projects collection
   layouts/Layout.astro  <head>, SEO/Open Graph tags, global CSS, scroll script
-  pages/index.astro
+  data/site.ts      links, email and the CV file name
+  pages/            index.astro, projects.astro, projects/[slug].astro (case studies)
 astro.config.mjs    site URL + Content-Security-Policy
 ```
 

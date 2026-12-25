@@ -5,24 +5,26 @@ summary: "TanaLearn is a private, invite-only learning and opportunities platfor
 description: "TanaLearn is a private, invite-only digital campus for the Sauti Youth Network in Tana River County, Kenya. Members apply for scholarships, follow courses, find mentors, chat and join video calls, and see announcements and events. Only people on a pre-approved roster can activate an account, and every page and API call checks the person's role on the server. It is a Next.js front end on a modular Express and MongoDB back end, in one Turborepo."
 role: Sole developer
 stack:
-  - Next.js 16
-  - React 19
-  - TypeScript
-  - Tailwind 4
-  - Node.js
-  - Express
-  - MongoDB
-  - Socket.IO
-  - LiveKit
-  - Cloudflare R2
-  - Vitest
-  - Turborepo
+    - Next.js 16
+    - React 19
+    - TypeScript
+    - Tailwind 4
+    - Node.js
+    - Express
+    - MongoDB
+    - Socket.IO
+    - LiveKit
+    - Cloudflare R2
+    - Vitest
+    - Turborepo
 liveUrl: https://tanalearn.vercel.app
 image: ../../assets/projects/tanalearn.webp
-imageAlt: "Screenshot of the TanaLearn home page: a dark green page headed \"Unlock Your Potential. Zero Barriers.\", with Request Access and Member Login buttons beside a photo of four young people looking at a laptop"
-featured: true
+imageAlt: 'Screenshot of the TanaLearn home page: a dark green page headed "Unlock Your Potential. Zero Barriers.", with Request Access and Member Login buttons beside a photo of four young people looking at a laptop'
+# Hidden from the whole site for now. To show it again: status: live, featured: true,
+# and add /projects/tanalearn/ back to public/sitemap.xml.
+featured: false
 order: 2
-status: live
+status: archived
 kind: web
 ---
 
@@ -70,11 +72,11 @@ TanaLearn is a Turborepo with a Next.js front end, an Express and MongoDB back e
 
 The member and admin areas are invite-only, so these show the public pages of the live site.
 
-![The TanaLearn home page, with the headline "Unlock Your Potential. Zero Barriers."](../../assets/projects/tanalearn.webp)
+![The TanaLearn home page, with the headline ](../../assets/projects/tanalearn.webp)
 
-![The "Who we are" section: a photo of two people at a laptop, a note that the network is invite only, and three feature points for scholarships, mentorship and the private feed](../../assets/projects/tanalearn-who-we-are.webp)
+![The ](../../assets/projects/tanalearn-who-we-are.webp)
 
-![The "How TanaLearn works" section: four steps from requesting access to learning and connecting, with a switch between new and existing members](../../assets/projects/tanalearn-how-it-works.webp)
+![The ](../../assets/projects/tanalearn-how-it-works.webp)
 
 ![The TanaLearn home page on a phone, with the headline, the two buttons and the hamburger menu](../../assets/projects/tanalearn-mobile.webp)
 
@@ -82,6 +84,3 @@ The member and admin areas are invite-only, so these show the public pages of th
 
 - **Certificates.** Courses and progress tracking are in, but TanaLearn does not issue certificates yet.
 - **Better scholarship matching.** It uses one factor today, education level. Sub-county, field of study and deadlines would make the matches more useful.
-- **More end-to-end tests.** The paths for activating an account, applying and chatting would be covered from the browser.
-- **Real-service checks.** Video calls and file storage need testing against the real services with real members.
-- **Run on more than one server.** Online presence and rate limits are held in memory, so a second back-end server would need Redis.
