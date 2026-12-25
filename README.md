@@ -8,7 +8,7 @@ Personal portfolio built with [Astro](https://astro.build) and deployed on Netli
 - **Astro 7** (static output), hand-written CSS with fluid type/space tokens, no UI framework
 - **Content collection** for projects (`src/content/projects/*.md`, typed with Zod in `src/content.config.ts`)
 - **Decap CMS** at `/admin` (Netlify Identity + Git Gateway) to add or edit projects
-- **Formspree** for the contact form
+- **Netlify Forms** for the contact form (submissions are under Forms in the Netlify dashboard)
 - Fonts self-hosted through `@fontsource` (Space Mono, Roboto)
 
 ## Project structure

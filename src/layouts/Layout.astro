@@ -8,6 +8,8 @@ import '@fontsource/roboto/latin-400-italic.css';
 interface Props {
 	title: string;
 	description?: string;
+	// Keep a utility page (like the form thank-you page) out of search results
+	noindex?: boolean;
 	// Share-preview image: a path in /public (e.g. "/og-projects.jpg") or a full URL. 1200x630.
 	image?: string;
 	imageAlt?: string;
@@ -17,6 +19,7 @@ const {
 	title,
 	description = 'Portfolio of Said Ali, a full-stack web developer and data analyst in Nairobi building engaging, functional web products and data tools.',
 	image = '/og-image.jpg',
+	noindex = false,
 	imageAlt = "Hey, I'm Said! Full-stack web developer and data analyst",
 } = Astro.props;
 
@@ -31,6 +34,7 @@ const ogImage = new URL(image, Astro.site);
 		<meta name="description" content={description} />
 		<meta name="keywords" content="Said Ali, Said Bidhachi Ali, portfolio website, full-stack web developer in Nairobi, data analyst in Nairobi" />
 		<meta name="author" content="Said Bidhachi Ali" />
+		{noindex && <meta name="robots" content="noindex" />}
 		<meta name="viewport" content="width=device-width" />
 		<meta name="theme-color" content="#f2f2f2" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />

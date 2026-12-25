@@ -15,12 +15,21 @@ import { getCv } from "../lib/cv";
             </ul>
         )}
     </div>
+    <!-- Netlify Forms: Netlify finds this form in the built HTML and stores each submission under
+         Forms in the site's dashboard. Without JavaScript it posts to /thanks/. -->
     <form
         class="form | bg-primary flow"
+        name="contact"
         data-contact-form
-        action="https://formspree.io/f/mgedbqlj"
+        data-netlify="true"
+        data-netlify-honeypot="bot-field"
+        action="/thanks/"
         method="POST"
     >
+        <input type="hidden" name="form-name" value="contact" />
+        <p hidden>
+            <label>Leave this empty if you are human: <input name="bot-field" /></label>
+        </p>
         <div class="form__name | flex">
             <label class="form__name-label | fs-500" for="client-name">Name</label>
             <input
@@ -142,7 +151,7 @@ textarea{
 </style>
 <script>
     // Progressive enhancement: send the form in the background and show the result in place.
-    // Without JavaScript (or if this fails) the form still submits normally to Formspree.
+    // Without JavaScript the form still submits normally and lands on the /thanks/ page.
     const form = document.querySelector("[data-contact-form]");
     const status = document.querySelector("[data-form-status]");
 
@@ -155,10 +164,11 @@ textarea{
             status.textContent = "Sending…";
 
             try {
-                const response = await fetch(form.action, {
+                // Netlify Forms takes a url-encoded POST to the site itself
+                const response = await fetch("/", {
                     method: "POST",
-                    body: new FormData(form),
-                    headers: { Accept: "application/json" },
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body: new URLSearchParams(new FormData(form)).toString(),
                 });
                 if (!response.ok) throw new Error("Request failed");
                 form.reset();

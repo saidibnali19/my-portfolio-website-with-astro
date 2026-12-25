@@ -1,0 +1,27 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+<Layout title="Message sent | Said Ali" description="Thanks for getting in touch." noindex>
+	<Header solid />
+	<main id="main" class="thanks | bg-light">
+		<div class="wrapper flow text-center">
+			<h1 class="section-title | fs-800 ff-heading fw-bold">Thanks!</h1>
+			<p class="fs-500">Your message has been sent. I'll get back to you soon.</p>
+			<p><a class="thanks__home | bg-accent text-primary fs-500 ff-heading fw-bold btn-primary" href="/">Back to the home page</a></p>
+		</div>
+	</main>
+	<Footer />
+</Layout>
+<style>
+.thanks {
+	/* Clears the fixed header */
+	padding-block: calc(var(--space-2xl-3xl) * 1.5) calc(var(--space-2xl-3xl) * 2);
+	min-height: 70vh;
+}
+
+.thanks__home {
+	display: inline-block;
+}
+</style>
