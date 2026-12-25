@@ -1,0 +1,19 @@
+---
+import { getCv } from "../lib/cv";
+
+interface Props {
+	linkClass?: string;
+}
+
+const { linkClass = "" } = Astro.props;
+const cv = getCv();
+---
+{cv ? (
+	<li>
+		<a class={linkClass} href={cv.href} target="_blank" rel="noopener">
+			{cv.label} (PDF)<span class="visually-hidden"> (opens in a new tab)</span>
+		</a>
+	</li>
+) : (
+	<Fragment set:html="<!-- CV link not shown: add the PDF named in src/data/site.ts (site.cv.file) to /public -->" />
+)}

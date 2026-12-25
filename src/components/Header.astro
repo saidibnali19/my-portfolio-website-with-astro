@@ -1,6 +1,7 @@
 ---
 import Icon from "../assets/icon.webp"
 import SocialLinks from "./SocialLinks.astro"
+import CvLink from "./CvLink.astro"
 
 interface Props {
     // Pages without the full-screen hero keep the header visible from the start
@@ -43,6 +44,7 @@ const { solid = false } = Astro.props;
                     <li><a class="fw-bold" href="/#about">About</a></li>
                     <li><a class="fw-bold" href="/projects">Projects</a></li>
                     <li><a class="fw-bold" href="/#contact">Contact</a></li>
+                    <CvLink linkClass="fw-bold" />
                     <SocialLinks text="short" linkClass="fw-bold" />
                 </ul>
             </nav>
@@ -110,6 +112,7 @@ div:has(>.logo__image){
     transform: scale(1.5);
     border-radius: 50%;
     padding-top: 4px;
+    object-fit: cover;
 }
 
 .header-menu :global(a) {

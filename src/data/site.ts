@@ -16,10 +16,9 @@ export const site = {
 	// ============================================================================
 	linkedinUrl: "",
 
-	// Resume PDFs live in /public. A link only appears once its file exists there, so a missing
-	// PDF never leaves a dead link. To switch one on, add the file with exactly this name.
-	resumes: [
-		{ label: "Web developer resume", file: "resume-web-developer.pdf" },
-		{ label: "Data analyst resume", file: "resume-data-analyst.pdf" },
-	],
+	// One CV for both web developer and data roles. The PDF lives in /public. The CV link (header, hero
+	// and contact section) only appears once the file exists, so a missing PDF never leaves a dead link.
+	// To switch it on, add the PDF to /public with exactly this name. Keep phone number and home
+	// address off it: it is public.
+	cv: { label: "CV", file: "Said-Ali-CV.pdf" },
 };

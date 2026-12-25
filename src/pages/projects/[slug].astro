@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import { render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
@@ -18,8 +18,11 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { title, summary, description, role, stack, liveUrl, codeUrl, image, imageAlt, status } = project.data;
 const { Content } = await render(project);
+
+// Share preview: the project's own screenshot, cropped to the 1200x630 size social sites expect
+const preview = await getImage({ src: image, width: 1200, height: 630, format: "jpg", fit: "cover", position: "top" });
 ---
-<Layout title={`${title} case study | Said Ali`} description={summary}>
+<Layout title={`${title} case study | Said Ali`} description={summary} image={preview.src} imageAlt={imageAlt}>
 	<Header solid />
 	<main id="main" class="case-study | bg-light">
 		<article class="wrapper flow">
@@ -107,6 +110,16 @@ const { Content } = await render(project);
 
 .prose :global(strong) {
 	font-weight: bold;
+}
+
+/* Screenshots in the write-up. A tall phone shot is capped in height so it doesn't fill the page. */
+.prose :global(img) {
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: 36rem;
+	border-radius: .5rem;
+	box-shadow: var(--box-shadow);
 }
 
 .prose :global(a) {

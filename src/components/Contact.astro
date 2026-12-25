@@ -1,6 +1,7 @@
 ---
 import { site } from "../data/site";
-import ResumeLinks from "./ResumeLinks.astro";
+import CvLink from "./CvLink.astro";
+import { getCv } from "../lib/cv";
 ---
 <section class="contact | wrapper flow" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title" class="section-title | fs-700 ff-heading fw-bold text-center">Hiring? Let's talk</h2>
@@ -8,9 +9,11 @@ import ResumeLinks from "./ResumeLinks.astro";
     <div class="contact__details | flow">
         <p class="fs-500">I'm open to full-stack web developer and data analyst roles.</p>
         <p>Email me at <a class="contact__email | text-accent fw-bold" href={`mailto:${site.email}`}>{site.email}</a>, or send a message with the form.</p>
-        <ul class="contact__resumes | flex" role="list">
-            <ResumeLinks linkClass="text-accent fw-bold" />
-        </ul>
+        {getCv() && (
+            <ul class="contact__cv | flex" role="list">
+                <CvLink linkClass="text-accent fw-bold" />
+            </ul>
+        )}
     </div>
     <form
         class="form | bg-primary flow"
@@ -87,13 +90,13 @@ import ResumeLinks from "./ResumeLinks.astro";
 }
 
 .contact__email,
-.contact__resumes :global(a) {
+.contact__cv :global(a) {
     text-decoration: underline;
     text-underline-offset: .2em;
     overflow-wrap: anywhere;
 }
 
-.contact__resumes {
+.contact__cv {
     flex-direction: column;
     gap: var(--space-xs);
 }

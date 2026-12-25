@@ -10,13 +10,15 @@ const projects = await getVisibleProjects();
 ---
 <Layout
 	title="Projects | Said Ali"
-	description="Projects by Said Ali, a full-stack web developer and data analyst in Nairobi: what each one does, what it's built with, and links to the live site and code."
+	description="Projects by Said Ali, a full-stack web developer and data analyst in Nairobi: LogitLab and TanaLearn, what each one does, what it's built with, and links to the live sites."
+	image="/og-projects.jpg"
+	imageAlt="Projects by Said Ali, full-stack web developer and data analyst, beside a screenshot of the LogitLab home page"
 >
 	<Header solid />
 	<main id="main" class="projects-page | bg-light">
 		<div class="wrapper flow">
 			<h1 class="section-title | fs-800 ff-heading fw-bold text-center">Projects</h1>
-			<p class="projects-page__intro | fs-500 text-center">Things I've designed and built, each with a link to the live site and the code.</p>
+			<p class="projects-page__intro | fs-500 text-center">Things I've designed and built, each with a link to the live site, and to the code where it's public.</p>
 			<div class="grid">
 				{projects.map((project) => <Project project={project} headingLevel={2} />)}
 			</div>

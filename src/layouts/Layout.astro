@@ -8,15 +8,20 @@ import '@fontsource/roboto/latin-400-italic.css';
 interface Props {
 	title: string;
 	description?: string;
+	// Share-preview image: a path in /public (e.g. "/og-projects.jpg") or a full URL. 1200x630.
+	image?: string;
+	imageAlt?: string;
 }
 
 const {
 	title,
-	description = 'Portfolio website for Said Ali, a front-end developer in Nairobi building engaging and functional web interfaces.',
+	description = 'Portfolio of Said Ali, a full-stack web developer and data analyst in Nairobi building engaging, functional web products and data tools.',
+	image = '/og-image.jpg',
+	imageAlt = "Hey, I'm Said! Full-stack web developer and data analyst",
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og-image.jpg', Astro.site);
+const ogImage = new URL(image, Astro.site);
 ---
 
 <!doctype html>
@@ -24,7 +29,7 @@ const ogImage = new URL('/og-image.jpg', Astro.site);
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
-		<meta name="keywords" content="Said Ali, Said Bidhachi Ali, portfolio website, Front end developer in Nairobi" />
+		<meta name="keywords" content="Said Ali, Said Bidhachi Ali, portfolio website, full-stack web developer in Nairobi, data analyst in Nairobi" />
 		<meta name="author" content="Said Bidhachi Ali" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="theme-color" content="#f2f2f2" />
@@ -35,6 +40,7 @@ const ogImage = new URL('/og-image.jpg', Astro.site);
 
 		<!-- Open Graph / social previews -->
 		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="en_US" />
 		<meta property="og:site_name" content="Said Ali" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
@@ -42,11 +48,12 @@ const ogImage = new URL('/og-image.jpg', Astro.site);
 		<meta property="og:image" content={ogImage} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
-		<meta property="og:image:alt" content="Hey, I'm Said! Front-end developer portfolio" />
+		<meta property="og:image:alt" content={imageAlt} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImage} />
+		<meta name="twitter:image:alt" content={imageAlt} />
 	</head>
 	<body class="bg-primary text-secondary fs-400 ff-body">
 		<slot />

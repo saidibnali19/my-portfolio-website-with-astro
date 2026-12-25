@@ -31,7 +31,7 @@ kind: data
 
 The Framingham analysis was run by hand, one notebook step at a time. LogitLab began as a way to turn that same workflow into software meant to work for any binary outcome: clean the data, test the assumptions, fit the model, say how far to trust it, and show the reasoning behind every automatic choice.
 
-The source was a final-year statistics project, a logistic regression study of 10-year coronary heart disease risk in Framingham participants, completed by Group 3, a team of five.
+The source was a logistic regression study of 10-year coronary heart disease risk in Framingham participants, completed by Group 3, a team of five.
 
 ## The approach
 
@@ -86,4 +86,4 @@ LogitLab is live on Vercel. It is a learning and portfolio project, not a clinic
 
 The example data is the Framingham Heart Study dataset as shared on Kaggle, a publicly available, de-identified dataset used here for academic research. Credit for the study goes to the Framingham Heart Study and its participants.
 
-The Framingham analysis and its findings are the shared work of Group 3, the five-person final-year statistics team. LogitLab's design and code are my own work.
+The Framingham analysis and its findings are the shared work of Group 3, the five-person team. LogitLab's design and code are my own work.
